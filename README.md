@@ -31,6 +31,14 @@ Load time is an estimate based on a slow-3G profile (187.5 KB/s, 300 ms round-tr
 
 Requires Node.js 20 or newer.
 
+When running inside Codex on macOS, use the included bootstrap script. It automatically finds the bundled Node.js and pnpm runtimes:
+
+```bash
+./dev.sh
+```
+
+For a regular development environment, install Node.js and pnpm and then run:
+
 ```bash
 corepack enable
 pnpm install
