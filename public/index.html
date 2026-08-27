@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="공공 웹페이지를 저속망과 저사양 기기에서도 쓸 수 있는 초경량 페이지로 바꿉니다." />
+    <title>LitePublic — 모두를 위한 더 가벼운 공공 웹</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="LitePublic 홈">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>LitePublic</span>
+      </a>
+      <span class="status"><span aria-hidden="true"></span> 실험 버전</span>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Digital inclusion infrastructure</p>
+        <h1 id="hero-title">인터넷이 느려도<br /><em>공공서비스는 멈추지 않게.</em></h1>
+        <p class="hero-copy">
+          URL 하나로 무거운 스크립트와 장식을 걷어내고, 누구나 접근할 수 있는 핵심 정보와 입력폼만 남깁니다.
+        </p>
+
+        <form class="url-form" id="analyze-form">
+          <label for="url">경량화할 공공·교육 웹페이지</label>
+          <div class="input-row">
+            <input id="url" name="url" type="url" inputmode="url" placeholder="https://www.example.go.kr/service" required />
+            <button type="submit">페이지 분석</button>
+          </div>
+          <p class="form-hint">공개된 HTTP/HTTPS 페이지를 입력해 주세요.</p>
+        </form>
+      </section>
+
+      <section class="principles" aria-label="LitePublic 원칙">
+        <article><strong>01</strong><h2>핵심은 보존</h2><p>본문, 링크, 표, 입력폼 등 서비스 이용에 필요한 요소를 지킵니다.</p></article>
+        <article><strong>02</strong><h2>부하는 제거</h2><p>추적기, 외부 스크립트, 장식 이미지와 중복 스타일을 걷어냅니다.</p></article>
+        <article><strong>03</strong><h2>차이를 측정</h2><p>용량, 요청 수, 접근성 개선을 하나의 포용성 점수로 보여줍니다.</p></article>
+      </section>
+
+      <section id="result" class="result" aria-live="polite" hidden></section>
+    </main>
+
+    <footer>
+      <p>LitePublic <span>—</span> 공공 웹의 최소 사양을 낮추는 오픈소스 프로젝트</p>
+    </footer>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
+

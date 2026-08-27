@@ -1,0 +1,21 @@
+{
+  "name": "litepublic",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Public-service web pages, rebuilt for slow networks and low-end devices.",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test",
+    "check": "node --check src/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "cheerio": "^1.1.2",
+    "express": "^5.1.0"
+  }
+}
+
