@@ -20,10 +20,11 @@ test("accepts only credential-free HTTP URLs", () => {
   assert.equal(parseTargetUrl("https://example.com/a#b").href, "https://example.com/a");
   assert.throws(() => parseTargetUrl("file:///etc/passwd"), { code: "unsupported_protocol" });
   assert.throws(() => parseTargetUrl("https://user:pass@example.com"), { code: "credentials_not_allowed" });
+  assert.throws(() => parseTargetUrl("https://example.com:8443"), { code: "unsupported_port" });
 });
 
 test("rejects local hostnames before connecting", async () => {
-  await assert.rejects(() => resolvePublicTarget("http://localhost:3000"), { code: "private_target" });
+  await assert.rejects(() => resolvePublicTarget("http://localhost"), { code: "private_target" });
   await assert.rejects(() => resolvePublicTarget("http://service.local"), { code: "private_target" });
   await assert.rejects(() => resolvePublicTarget("http://[::1]"), { code: "private_target" });
 });

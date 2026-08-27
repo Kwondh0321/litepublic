@@ -10,4 +10,5 @@ export const config = Object.freeze({
   fetchTimeoutMs: numberFromEnv("FETCH_TIMEOUT_MS", 12_000),
   resourceProbeLimit: numberFromEnv("RESOURCE_PROBE_LIMIT", 40),
   resourceProbeTimeoutMs: numberFromEnv("RESOURCE_PROBE_TIMEOUT_MS", 4_000),
+  analyzeRateLimit: numberFromEnv("ANALYZE_RATE_LIMIT", 20),
 });

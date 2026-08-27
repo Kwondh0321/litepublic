@@ -36,12 +36,17 @@ export function parseTargetUrl(value) {
     throw new AppError(400, "credentials_not_allowed", "로그인 정보가 포함된 URL은 분석할 수 없습니다.");
   }
 
+  const allowedPort = url.protocol === "https:" ? "443" : "80";
+  if (url.port && url.port !== allowedPort) {
+    throw new AppError(400, "unsupported_port", "표준 HTTP/HTTPS 포트만 분석할 수 있습니다.");
+  }
+
   url.hash = "";
   return url;
 }
 
 export async function resolvePublicTarget(value) {
-  const url = value instanceof URL ? value : parseTargetUrl(value);
+  const url = parseTargetUrl(value instanceof URL ? value.href : value);
   const hostname = url.hostname.toLowerCase().replace(/^\[|\]$/g, "");
 
   if (blockedHostnames.has(hostname) || hostname.endsWith(".localhost") || hostname.endsWith(".local")) {
