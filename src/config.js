@@ -8,5 +8,6 @@ export const config = Object.freeze({
   port: numberFromEnv("PORT", 3000),
   maxHtmlBytes: numberFromEnv("MAX_HTML_BYTES", 5_000_000),
   fetchTimeoutMs: numberFromEnv("FETCH_TIMEOUT_MS", 12_000),
+  resourceProbeLimit: numberFromEnv("RESOURCE_PROBE_LIMIT", 40),
+  resourceProbeTimeoutMs: numberFromEnv("RESOURCE_PROBE_TIMEOUT_MS", 4_000),
 });
-
