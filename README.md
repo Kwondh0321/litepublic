@@ -45,7 +45,7 @@ pnpm install
 pnpm dev
 ```
 
-Open <http://127.0.0.1:3000>.
+Open <http://127.0.0.1:3100>.
 
 Run the verification suite:
 
@@ -58,7 +58,7 @@ Or run the production container:
 
 ```bash
 docker build -t litepublic .
-docker run --rm -p 3000:3000 litepublic
+docker run --rm -p 3100:3100 litepublic
 ```
 
 ## Architecture
