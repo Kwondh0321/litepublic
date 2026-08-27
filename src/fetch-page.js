@@ -7,6 +7,13 @@ import { resolvePublicTarget } from "./url-policy.js";
 
 const USER_AGENT = "LitePublic/0.1 (+https://github.com/kwondh0321/litepublic)";
 
+export function createPinnedLookup(selected) {
+  return (_hostname, options, callback) => {
+    if (options?.all) callback(null, [selected]);
+    else callback(null, selected.address, selected.family);
+  };
+}
+
 function decompress(buffer, encoding, limit) {
   const options = { maxOutputLength: limit };
   if (encoding.includes("gzip")) return gunzipSync(buffer, options);
@@ -43,7 +50,7 @@ function requestOnce(target, { method, timeoutMs, maxBytes }) {
         accept: method === "HEAD" ? "*/*" : "text/html,application/xhtml+xml;q=0.9,text/plain;q=0.5",
         "accept-encoding": "gzip, deflate, br",
       },
-      lookup: (_hostname, _options, callback) => callback(null, selected.address, selected.family),
+      lookup: createPinnedLookup(selected),
       servername: url.hostname,
     });
 
@@ -124,4 +131,3 @@ export async function fetchPage(url, options = {}) {
     headers: response.headers,
   };
 }
-
